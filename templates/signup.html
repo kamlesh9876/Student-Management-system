@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Create Account</h1>
+            <p>Register for a new student account</p>
+        </div>
+
+        {% if error %}
+        <div class="error-message" style="display: block;">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if success %}
+        <div class="success-message" style="display: block;">
+            {{ success }}
+        </div>
+        {% endif %}
+
+        <form id="signupForm" method="POST" action="/signup">
+            <div class="form-group">
+                <label for="student_id">Student ID</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="student_id" 
+                        name="student_id" 
+                        required 
+                        placeholder="Enter your student ID (STU001...)"
+                        autocomplete="off"
+                    >
+                    <span class="input-icon">🎓</span>
+                </div>
+                <div class="error-message" id="student-id-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        required 
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                    >
+                    <span class="input-icon">👤</span>
+                </div>
+                <div class="error-message" id="name-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required 
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                    >
+                    <span class="input-icon">✉️</span>
+                </div>
+                <div class="error-message" id="email-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required 
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                    >
+                    <button type="button" class="password-toggle" id="passwordToggle">
+                        👁️
+                    </button>
+                </div>
+                <div class="error-message" id="password-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="confirm_password" 
+                        name="confirm_password" 
+                        required 
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                    >
+                    <button type="button" class="password-toggle" id="confirmPasswordToggle">
+                        👁️
+                    </button>
+                </div>
+                <div class="error-message" id="confirm-password-error"></div>
+            </div>
+
+            <button type="submit" class="login-btn" id="signupBtn">Create Account</button>
+        </form>
+
+        <div class="create-account">
+            <span>Already have an account?</span>
+            <a href="/login" class="create-link">Sign In</a>
+        </div>
+    </div>
+
+    <script>
+        // Password visibility toggles
+        const passwordToggle = document.getElementById('passwordToggle');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordToggle = document.getElementById('confirmPasswordToggle');
+        const confirmPasswordInput = document.getElementById('confirm_password');
+        
+        passwordToggle.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? '👁️' : '👁️‍🗨️';
+        });
+
+        confirmPasswordToggle.addEventListener('click', function() {
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? '👁️' : '👁️‍🗨️';
+        });
+
+        // Form validation
+        const signupForm = document.getElementById('signupForm');
+        const signupBtn = document.getElementById('signupBtn');
+        const studentIdError = document.getElementById('student-id-error');
+        const nameError = document.getElementById('name-error');
+        const emailError = document.getElementById('email-error');
+        const passwordError = document.getElementById('password-error');
+        const confirmPasswordError = document.getElementById('confirm-password-error');
+        
+        function validateForm() {
+            const studentId = document.getElementById('student_id').value.trim();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            let isValid = true;
+            
+            // Clear previous errors
+            studentIdError.style.display = 'none';
+            nameError.style.display = 'none';
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+            confirmPasswordError.style.display = 'none';
+            
+            // Validate student ID
+            if (!studentId) {
+                studentIdError.textContent = 'Student ID is required';
+                studentIdError.style.display = 'block';
+                isValid = false;
+            } else if (!/^STU\d{3}$/i.test(studentId)) {
+                studentIdError.textContent = 'Student ID must be in format STU001';
+                studentIdError.style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate name
+            if (!name) {
+                nameError.textContent = 'Full name is required';
+                nameError.style.display = 'block';
+                isValid = false;
+            } else if (name.length < 2) {
+                nameError.textContent = 'Name must be at least 2 characters';
+                nameError.style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate email
+            if (!email) {
+                emailError.textContent = 'Email is required';
+                emailError.style.display = 'block';
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailError.textContent = 'Please enter a valid email';
+                emailError.style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!password) {
+                passwordError.textContent = 'Password is required';
+                passwordError.style.display = 'block';
+                isValid = false;
+            } else if (password.length < 4) {
+                passwordError.textContent = 'Password must be at least 4 characters';
+                passwordError.style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate confirm password
+            if (!confirmPassword) {
+                confirmPasswordError.textContent = 'Please confirm your password';
+                confirmPasswordError.style.display = 'block';
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                confirmPasswordError.textContent = 'Passwords do not match';
+                confirmPasswordError.style.display = 'block';
+                isValid = false;
+            }
+            
+            signupBtn.disabled = !isValid;
+            return isValid;
+        }
+        
+        // Real-time validation (only clear errors, don't show new ones)
+        document.getElementById('student_id').addEventListener('input', function() {
+            const error = document.getElementById('student-id-error');
+            if (this.value.trim()) {
+                error.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('name').addEventListener('input', function() {
+            const error = document.getElementById('name-error');
+            if (this.value.trim()) {
+                error.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('email').addEventListener('input', function() {
+            const error = document.getElementById('email-error');
+            if (this.value.trim()) {
+                error.style.display = 'none';
+            }
+        });
+        
+        passwordInput.addEventListener('input', function() {
+            const error = document.getElementById('password-error');
+            if (this.value.trim()) {
+                error.style.display = 'none';
+            }
+        });
+        
+        confirmPasswordInput.addEventListener('input', function() {
+            const error = document.getElementById('confirm-password-error');
+            if (this.value.trim()) {
+                error.style.display = 'none';
+            }
+        });
+        
+        // Form submission
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (validateForm()) {
+                signupBtn.disabled = true;
+                signupBtn.textContent = 'Creating Account...';
+                
+                setTimeout(() => {
+                    this.submit();
+                }, 500);
+            }
+        });
+        
+        // Add input focus animations
+        const inputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="password"]');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.querySelector('.input-icon')?.classList.add('icon-focus');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+                this.parentElement.querySelector('.input-icon')?.classList.remove('icon-focus');
+            });
+        });
+        
+        // Add ripple effect to buttons
+        const buttons = document.querySelectorAll('.login-btn, .create-link');
+        buttons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Initialize (don't show errors on load)
+        signupBtn.disabled = false;
+    </script>
+</body>
+</html>

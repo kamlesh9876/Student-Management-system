@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Nelumbus Technologies</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>Nelumbus</h2>
+            </div>
+            <nav>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-nav-item">
+                        <a href="#" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="fas fa-home"></i></span>
+                            <span class="sidebar-nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="#" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-user"></i></span>
+                            <span class="sidebar-nav-text">Profile</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="#" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-book"></i></span>
+                            <span class="sidebar-nav-text">Courses</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="#" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-chart-bar"></i></span>
+                            <span class="sidebar-nav-text">Analytics</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="#" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="fas fa-cog"></i></span>
+                            <span class="sidebar-nav-text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <div class="page-header-content">
+                    <div>
+                        <h1 class="page-title">Student Dashboard</h1>
+                        <p class="page-subtitle">Welcome back! Here is your learning progress overview</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button class="btn btn-secondary btn-sm">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Course
+                        </button>
+                    </div>
+                </div>
+                <div class="page-header-meta">
+                    <span>Last updated: 2 minutes ago</span>
+                    <span class="last-updated">Auto-refresh enabled</span>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-card-header">
+                        <div class="kpi-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="kpi-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-value">8</div>
+                    <div class="kpi-label">Active Courses</div>
+                    <div class="kpi-change">+1 from last month</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-card-header">
+                        <div class="kpi-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="kpi-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>8%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-value">24</div>
+                    <div class="kpi-label">Completed Tasks</div>
+                    <div class="kpi-change">+2 from last week</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-card-header">
+                        <div class="kpi-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="kpi-trend down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>5%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-value">142h</div>
+                    <div class="kpi-label">Study Time</div>
+                    <div class="kpi-change">-7h from last month</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-card-header">
+                        <div class="kpi-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="kpi-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>15%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-value">89%</div>
+                    <div class="kpi-label">Success Rate</div>
+                    <div class="kpi-change">+3% from last month</div>
+                </div>
+            </section>
+
+            <!-- Primary Work Area -->
+            <section class="work-section">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Activity</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary btn-sm">Filter</button>
+                        <button class="btn btn-secondary btn-sm">Sort</button>
+                    </div>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Progress</th>
+                            <th>Status</th>
+                            <th>Last Activity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Web Development Fundamentals</td>
+                            <td>75%</td>
+                            <td><span class="status-badge active"><span class="status-indicator"></span>Active</span></td>
+                            <td>2 hours ago</td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm">Continue</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Database Design</td>
+                            <td>60%</td>
+                            <td><span class="status-badge active"><span class="status-indicator"></span>Active</span></td>
+                            <td>1 day ago</td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm">Continue</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Machine Learning Basics</td>
+                            <td>30%</td>
+                            <td><span class="status-badge idle"><span class="status-indicator"></span>Idle</span></td>
+                            <td>3 days ago</td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm">Resume</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            console.log("Dashboard loaded successfully");
+        });
+    </script>
+</body>
+</html>
